@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.AutoScroll" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#F7F5EB</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:colorAccent">#4A6600</item>
+    </style>
+    <color name="launcher_background">#C9F54D</color>
+</resources>

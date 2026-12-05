@@ -37,13 +37,7 @@ jobs:
       - name: Install and launch the verified CI APK, then run offline instrumentation
         run: |
           (cd ci-apk && sha256sum -c SHA256SUMS)
-          echo no | avdmanager create avd -n autoscroll-ci -k 'system-images;android-36;google_apis;x86_64' -f
-          adb start-server
-          emulator -avd autoscroll-ci -accel on -no-window -no-snapshot -no-audio -no-boot-anim -gpu swiftshader_indirect -memory 4096 -cores 2 > "$RUNNER_TEMP/emulator.log" 2>&1 &
-          trap 'adb emu kill || true' EXIT
-          timeout 360 adb wait-for-device
-          timeout 360 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 4; done'
-          adb shell getprop ro.build.version.sdk
+          source scripts/boot-ci-emulator.sh
           adb shell cmd connectivity airplane-mode enable
           adb install --no-streaming ci-apk/AutoScroll-v1.0.0-debug.apk
           started="$(adb shell am start -W -n id.kinzametis.autoscroll/.MainActivity)"

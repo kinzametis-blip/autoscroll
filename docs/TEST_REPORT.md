@@ -8,6 +8,7 @@
 | Uji engine Linux dengan audio sintetis | PASS | 18/18 kasus. Seluruh alias, dua pasangan dengan jeda 750 ms, ujaran biasa, satu ujaran “next next”, senyap, dan white noise. |
 | Android Lint | PASS | Tidak ada error fatal. |
 | Build dan pemeriksaan APK lokal | PASS | `assembleDebug` sukses. Signature v2 debug, versi 1.0.0/1, package benar, ARM64/x86_64, ZIP 16 KB, semua segmen ELF LOAD 16 KB, tanpa izin INTERNET. |
+| CI awal | FAIL | Runner Ubuntu 26.04 memilih image tanpa `sdkmanager`. Workflow berikutnya memakai Ubuntu 24.04 dan setup SDK eksplisit. [Run awal](https://github.com/kinzametis-blip/autoscroll/actions/runs/47513390651) |
 | Build APK instrumentation | PASS | `:app:assembleDebugAndroidTest` menghasilkan APK pengujian terpisah. |
 | Instalasi dan launch emulator | NOT RUN | Hasil runtime dicatat terpisah dari build. |
 | Tes microphone foreground service dengan stream PCM asli | NOT RUN | Perlu perangkat dengan mikrofon, izin, dan aplikasi target. |

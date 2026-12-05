@@ -37,7 +37,7 @@ concurrency:
 
 jobs:
   debug:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -52,7 +52,7 @@ jobs:
           path: .cache/downloads
           key: speech-assets-${{ hashFiles('scripts/speech-assets.sha256') }}
       - name: Set up Android SDK
-        run: sdkmanager --install 'platforms;android-36' 'build-tools;36.0.0'
+        run: bash scripts/setup-ci-android.sh 'platforms;android-36' 'build-tools;36.0.0'
       - name: Verify and prepare speech assets
         run: bash scripts/prepare-assets.sh
       - name: Unit tests, lint, and debug APK
@@ -93,7 +93,7 @@ jobs:
   instrumented:
     if: github.event_name == 'workflow_dispatch' && inputs.emulator
     needs: debug
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -106,11 +106,12 @@ jobs:
         with:
           path: .cache/downloads
           key: speech-assets-${{ hashFiles('scripts/speech-assets.sha256') }}
+      - name: Set up Android SDK and emulator
+        run: bash scripts/setup-ci-android.sh 'platform-tools' 'emulator' 'platforms;android-36' 'build-tools;36.0.0' 'system-images;android-36;google_apis;x86_64'
       - name: Run Android 16 instrumentation
         run: |
           test -e /dev/kvm
           sudo chmod 666 /dev/kvm
-          sdkmanager --install 'emulator' 'platforms;android-36' 'build-tools;36.0.0' 'system-images;android-36;google_apis;x86_64'
           echo no | avdmanager create avd -n autoscroll-test -k 'system-images;android-36;google_apis;x86_64' -f
           emulator -avd autoscroll-test -no-window -no-snapshot -no-audio -gpu swiftshader_indirect             > "${RUNNER_TEMP}/autoscroll-emulator.log" 2>&1 &
           trap 'adb emu kill || true' EXIT

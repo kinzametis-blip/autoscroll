@@ -112,9 +112,5 @@ jobs:
         run: |
           test -e /dev/kvm
           sudo chmod 666 /dev/kvm
-          echo no | avdmanager create avd -n autoscroll-test -k 'system-images;android-36;google_apis;x86_64' -f
-          emulator -avd autoscroll-test -no-window -no-snapshot -no-audio -gpu swiftshader_indirect             > "${RUNNER_TEMP}/autoscroll-emulator.log" 2>&1 &
-          trap 'adb emu kill || true' EXIT
-          timeout 420 adb wait-for-device
-          timeout 420 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
+          source scripts/boot-ci-emulator.sh
           ./gradlew --no-daemon :app:connectedDebugAndroidTest
